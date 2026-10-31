@@ -1,0 +1,4 @@
+*.tmp
+*.bak
+build_status.txt
+app_res.o
