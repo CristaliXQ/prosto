@@ -1,0 +1,30 @@
+# Maintainer: CristaliXQ <deniskraveckij236@gmail.com>
+pkgname=prosto
+pkgver=2.1.0
+pkgrel=1
+pkgdesc="Быстрые и легковесные ножницы для создания снимков экрана (Linux / CachyOS)"
+arch=('x86_64')
+url="https://github.com/CristaliXQ/prosto"
+license=('MIT')
+depends=('qt6-base' 'qt6-wayland')
+optdepends=(
+    'grim: для мгновенного захвата экрана на Wayland/wlroots'
+    'libcanberra: для воспроизведения звука затвора камеры'
+    'wl-clipboard: для интеграции с буфером обмена Wayland'
+)
+makedepends=('cmake')
+source=("."/*)
+sha256sums=('SKIP')
+
+build() {
+    cd "${srcdir}"
+    cmake -B build \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build build --parallel
+}
+
+package() {
+    cd "${srcdir}"
+    DESTDIR="${pkgdir}" cmake --install build
+}

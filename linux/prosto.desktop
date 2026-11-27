@@ -1,0 +1,28 @@
+[Desktop Entry]
+Type=Application
+Name=Prosto
+GenericName=Snipping Tool
+GenericName[ru]=Ножницы
+Comment=Fast and lightweight snipping tool
+Comment[ru]=Быстрая и легковесная утилита создания скриншотов
+Exec=prosto %F
+Icon=prosto
+Terminal=false
+Categories=Utility;Graphics;
+StartupNotify=true
+Actions=Snip;SnipFull;Settings;
+
+[Desktop Action Snip]
+Name=New Snip (Rectangle)
+Name[ru]=Сделать снимок (Область)
+Exec=prosto --snip
+
+[Desktop Action SnipFull]
+Name=Capture Full Screen
+Name[ru]=Снимок всего экрана
+Exec=prosto --snip-full
+
+[Desktop Action Settings]
+Name=Settings
+Name[ru]=Настройки
+Exec=prosto --settings
